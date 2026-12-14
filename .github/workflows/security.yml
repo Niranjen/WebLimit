@@ -37,23 +37,45 @@ jobs:
           # available to subsequent workflow commands.
           persist-credentials: false
 
+      # Verify that Node.js is available.
       - name: Verify Node.js
 
         run: node --version
 
+      # Validate JavaScript files within the existing
+      # js and tests directories.
       - name: Validate JavaScript Syntax
 
         run: |
-          find background shared content popup tests \
+          set -o pipefail
+          find js tests \
             -type f \
             \( -name "*.js" -o -name "*.cjs" \) \
             -print0 | xargs -0 -r -n 1 node --check
 
+      # Verify that manifest.json contains valid JSON.
       - name: Validate Manifest JSON
 
         run: |
           node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
 
+      # Verify that required extension files exist
+      # within their respective directories.
+      - name: Validate Project Structure
+
+        run: |
+          test -f manifest.json
+          test -f js/background/service-worker.js
+          test -f js/background/rule-manager.js
+          test -f js/shared/core.js
+          test -f js/content/google-search.js
+          test -f js/popup/popup.js
+          test -f css/content/google-search.css
+          test -f css/content/popup/popup.css
+          test -f html/popup/popup.html
+          test -f tests/security.test.cjs
+
+      # Execute automated security and functional tests.
       - name: Run Security and Functional Tests
 
         run: node --test tests/security.test.cjs

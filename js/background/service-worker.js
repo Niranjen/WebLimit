@@ -219,7 +219,7 @@ chrome.runtime.onMessage.addListener(
             chrome.runtime.id,
 
             chrome.runtime.getURL(
-                "popup/popup.html"
+                "html/popup/popup.html"
             )
         );
 

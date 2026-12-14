@@ -11,12 +11,12 @@
   ],
 
   "background": {
-    "service_worker": "background/service-worker.js"
+    "service_worker": "js/background/service-worker.js"
   },
 
   "action": {
     "default_title": "WebLimit",
-    "default_popup": "popup/popup.html"
+    "default_popup": "html/popup/popup.html"
   },
 
   "content_security_policy": {
@@ -51,11 +51,11 @@
       ],
 
       "js": [
-        "content/google-search.js"
+        "js/content/google-search.js"
       ],
 
       "css": [
-        "content/google-search.css"
+        "css/content/google-search.css"
       ],
 
       "run_at": "document_end",

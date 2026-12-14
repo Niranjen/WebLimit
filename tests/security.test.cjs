@@ -17,7 +17,7 @@ const manifest = require("../manifest.json");
 
 require("../shared/core.js");
 
-require("../background/rule-manager.js");
+require("../js/background/rule-manager.js");
 
 const core = globalThis.WebLimitCore;
 
@@ -26,7 +26,7 @@ const rules = globalThis.WebLimitRules;
 const extensionId = "test-extension";
 
 const popupUrl =
-    `chrome-extension://${extensionId}/popup/popup.html`;
+    `chrome-extension://${extensionId}/html/popup/popup.html`;
 
 const searchSender = {
 
@@ -42,9 +42,9 @@ const searchSender = {
 };
 
 
-/* =========================================
+/* 
    MANIFEST SECURITY
-   ========================================= */
+ */
 
 
 test("Extension is named WebLimit", () => {
