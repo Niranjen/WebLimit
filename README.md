@@ -332,8 +332,7 @@ The software is currently provided as a development project without a guarantee 
 
 ## Licence
 
-A software licence has not yet been selected.
-
+OpenSource. Contributions are welcome
 ---
 
 **WebLimit — Your web. Your limits.**
