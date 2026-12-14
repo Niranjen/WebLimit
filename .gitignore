@@ -1,0 +1,64 @@
+# =========================================
+# WebLimit Git Ignore Configuration
+# =========================================
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private signing keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Credentials and secrets
+credentials.json
+secrets.json
+service-account.json
+tokens.json
+
+# Browser profiles
+chrome-profile/
+chromium-profile/
+browser-profile/
+user-data/
+
+# Private application settings
+blocklist-export.json
+private-settings.json
+user-settings.json
+
+# Extension packages
+*.crx
+
+# Dependencies
+node_modules/
+
+# Test reports
+coverage/
+test-results/
+playwright-report/
+
+# Build directories
+dist/
+build/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# IDE configuration
+.vscode/
+.idea/
