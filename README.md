@@ -331,8 +331,7 @@ Website structures and browser APIs may change over time, affecting filtering fu
 The software is currently provided as a development project without a guarantee of uninterrupted functionality or complete protection against security threats.
 
 ## Licence
-
-OpenSource. Contributions are welcome
+OpenSource. Contibutions are welcome
 ---
 
 **WebLimit — Your web. Your limits.**
