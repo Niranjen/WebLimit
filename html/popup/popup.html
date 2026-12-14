@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WebLimit</title>
+
+    <!-- Local stylesheet only. -->
+    <link rel="stylesheet" href="popup.css">
+
+    <!-- Packaged JavaScript only. -->
+    <script src="popup.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Extension branding. -->
+    <header class="header">
+
+        <div class="logo" aria-hidden="true">
+            WL
+        </div>
+
+        <div class="branding">
+
+            <h1>WebLimit</h1>
+
+            <p>Your web. Your limits.</p>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Controls remain disabled until settings are loaded. -->
+        <fieldset id="controls" disabled>
+
+            <legend class="visually-hidden">
+                WebLimit settings
+            </legend>
+
+            <!-- Browsing preferences. -->
+            <section class="section">
+
+                <h2>Browsing preferences</h2>
+
+                <label class="setting">
+
+                    <span>
+
+                        <strong>
+                            Block advertisements
+                        </strong>
+
+                        <small>
+                            Block common advertising networks.
+                        </small>
+
+                    </span>
+
+                    <input
+                        type="checkbox"
+                        id="blockAds"
+                        role="switch">
+
+                </label>
+
+                <label class="setting">
+
+                    <span>
+
+                        <strong>
+                            Hide AI Overviews
+                        </strong>
+
+                        <small>
+                            Remove AI summaries from Google Search.
+                        </small>
+
+                    </span>
+
+                    <input
+                        type="checkbox"
+                        id="hideAIOverview"
+                        role="switch">
+
+                </label>
+
+                <label class="setting">
+
+                    <span>
+
+                        <strong>
+                            Organic results first
+                        </strong>
+
+                        <small>
+                            Move sponsored results further down.
+                        </small>
+
+                    </span>
+
+                    <input
+                        type="checkbox"
+                        id="prioritiseOrganicResults"
+                        role="switch">
+
+                </label>
+
+                <p class="muted">
+
+                    Refresh open pages after changing preferences.
+
+                </p>
+
+            </section>
+
+            <!-- Website blocklist management. -->
+            <section class="section">
+
+                <div class="section-heading">
+
+                    <h2>Blocked websites</h2>
+
+                    <span id="blockedCount">
+                        0 blocked
+                    </span>
+
+                </div>
+
+                <form id="siteForm">
+
+                    <label
+                        for="domain"
+                        class="visually-hidden">
+
+                        Website domain
+
+                    </label>
+
+                    <div class="input-row">
+
+                        <input
+                            type="text"
+                            id="domain"
+                            placeholder="example.com"
+                            maxlength="2048"
+                            autocomplete="off"
+                            spellcheck="false"
+                            required>
+
+                        <button type="submit">
+                            Block
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- Populated safely using DOM methods. -->
+                <ul id="sites"></ul>
+
+                <p id="emptyState" hidden>
+
+                    No blocked websites yet.
+
+                </p>
+
+            </section>
+
+        </fieldset>
+
+        <!-- Accessible feedback for successful or failed operations. -->
+        <p
+            id="status"
+            role="status"
+            aria-live="polite">
+        </p>
+
+    </main>
+
+    <footer>
+
+        <p>No tracking. No accounts. No external servers.</p>
+
+        <small>WebLimit · Version 2.0.0</small>
+
+    </footer>
+
+</body>
+
+</html>
