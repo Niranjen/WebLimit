@@ -1,0 +1,59 @@
+# WebLimit automated security and quality checks.
+#
+# Runs on pushes and pull requests.
+# Does not publish or deploy the extension.
+
+name: WebLimit Security and Quality Checks
+
+on:
+  push:
+  pull_request:
+
+# Restrict the workflow's repository access.
+permissions:
+  contents: read
+
+jobs:
+
+  security-tests:
+
+    name: Security and Functional Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 5
+
+    steps:
+
+      # Pin the checkout action to a specific commit.
+      # Review and update this dependency periodically.
+      - name: Checkout Repository
+
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+        with:
+
+          # Prevent Git credentials from remaining
+          # available to subsequent workflow commands.
+          persist-credentials: false
+
+      - name: Verify Node.js
+
+        run: node --version
+
+      - name: Validate JavaScript Syntax
+
+        run: |
+          find background shared content popup tests \
+            -type f \
+            \( -name "*.js" -o -name "*.cjs" \) \
+            -print0 | xargs -0 -r -n 1 node --check
+
+      - name: Validate Manifest JSON
+
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+
+      - name: Run Security and Functional Tests
+
+        run: node --test tests/security.test.cjs
