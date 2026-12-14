@@ -1,0 +1,31 @@
+/*
+ * WebLimit Google Search Filtering
+ *
+ * Hides recognised Google AI Overview elements.
+ *
+ * Does not hide:
+ * - Organic search results
+ * - Sponsored search results
+ * - The Google AI Mode tab
+ * - Ordinary search results discussing AI
+ *
+ * Google may change its internal HTML structure.
+ * These selectors therefore require periodic review.
+ */
+
+:root[data-weblimit-hide-ai] #m-x-content,
+
+:root[data-weblimit-hide-ai]
+[data-attrid="AIOverview"],
+
+:root[data-weblimit-hide-ai]
+[data-attrid="ai_overview"],
+
+:root[data-weblimit-hide-ai]
+[aria-label="AI Overview"],
+
+:root[data-weblimit-hide-ai]
+div.M8OgIe:has(#m-x-content) {
+
+    display: none !important;
+}
